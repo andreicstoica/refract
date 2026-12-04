@@ -31,7 +31,7 @@ Web-based journaling tool that annotates your writing in real time with short �
 - Frontend: Next.js 15 (App Router), React 19, Tailwind, Framer Motion, GSAP
 - Language Processing:
   - Sentence chunking + small, fast embeddings (OpenAI text-embedding-3-small).
-  - Prod generation: `/api/prod` defaults to `gpt-5-mini` (overridable via `OPENAI_PROD_MODEL`) with 15 s timeouts and client-side cancellations.
+  - Prod generation: `/api/prod` defaults to `openai/gpt-5` through the Vercel AI Gateway (overridable via `PROD_MODEL_ID`) with 15 s timeouts and client-side cancellations.
   - Clustering: k-means with cosine similarity; theme labels via LLM refinement.
   - Layout: contextual positioning of UI elements to written text.
 - Mobile:

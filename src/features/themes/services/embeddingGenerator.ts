@@ -1,7 +1,7 @@
-import { openai } from "@ai-sdk/openai";
 import { embedMany } from "ai";
 import type { TextChunk, EmbeddingResult } from "@/types/embedding";
 import { debug } from "@/lib/debug";
+import { embeddingModel } from "@/lib/models";
 
 /**
  * Generate embeddings for text chunks using OpenAI's text-embedding-3-small model
@@ -22,7 +22,7 @@ export async function generateEmbeddingVectors(
         const texts = chunks.map((chunk) => chunk.text);
 
         const result = await embedMany({
-            model: openai.embedding("text-embedding-3-small"),
+            model: embeddingModel(),
             values: texts,
         });
 

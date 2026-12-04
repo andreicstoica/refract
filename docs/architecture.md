@@ -43,7 +43,7 @@ Observability hooks (e.g., logging, debug counters) should subscribe at the prov
 
 - `ProdsProvider` wraps the editor stack on `/write` and `/demo`, keeps `{ prods, queueState, pinnedIds, filteredSentences }`, and wires `useProdActions()` (enqueue, pin, remove, notifyTopicShift, updateTopicContext). `queueState` now reflects multiple concurrent `processing` entries so the UI can show “2 in flight” instead of a binary “busy” flag.
 - `useProdQueueManager` enforces the cadence guardrails: enqueue/display guard maps, queue rate limiting, request cancellation, topic-version staleness checks, keyword forwarding, and the cached sentence list that backs embeddings and telemetry. Instead of single-flight processing, the manager backfills as many slots as the current parallel cap allows (2 prod / 3 demo) to shrink worst-case wait time.
-- `/api/prod` now defaults to `gpt-5-mini` (configurable via `OPENAI_PROD_MODEL`) so each slot completes faster; softer model output is balanced by stricter dedupe and minimum confidence thresholds.
+- `/api/prod` defaults to `openai/gpt-5` through the Vercel AI Gateway (configurable via `PROD_MODEL_ID`). Stricter dedupe and minimum confidence thresholds filter weak output.
 - Chip layout stays in `src/lib/chips/chipLayout.ts` so the provider only exposes logical positions (sentence id, offsets, max width). Chip overlays just render the placements they receive.
 - `docs/diagrams/prod-queue.mmd` captures the queue transitions (initial, pending request, fulfilled, pinned, dropped).
 
