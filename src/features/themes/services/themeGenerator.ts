@@ -1,12 +1,10 @@
-import { openai } from "@ai-sdk/openai";
 import { generateObject } from "ai";
 import { z } from "zod";
 import type { ClusterResult } from "@/types/embedding";
 import { debug } from "@/lib/debug";
+import { themeModel } from "@/lib/models";
 
-type OpenAIModelId = Parameters<typeof openai>[0];
 
-const THEME_MODEL = (process.env.OPENAI_THEME_MODEL || "gpt-4o-mini") as OpenAIModelId;
 
 const ComprehensiveThemeSchema = z.object({
     themes: z.array(z.object({
@@ -56,7 +54,7 @@ export async function generateThemesForClusters(
         });
 
         const result = await generateObject({
-            model: openai(THEME_MODEL),
+            model: themeModel(),
             system: buildSystemPrompt(),
             prompt: buildUserPrompt(clusterSummaries, fullText),
             schema: ComprehensiveThemeSchema,

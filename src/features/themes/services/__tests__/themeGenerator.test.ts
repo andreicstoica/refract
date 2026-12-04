@@ -3,14 +3,14 @@ import { generateThemesForClusters } from "../themeGenerator";
 import type { ClusterResult } from "@/types/embedding";
 
 const generateObjectMock = vi.fn();
-const openaiMock = vi.fn();
+const themeModelMock = vi.fn();
 
 mock.module("ai", () => ({
     generateObject: generateObjectMock,
 }));
 
-mock.module("@ai-sdk/openai", () => ({
-    openai: openaiMock,
+mock.module("@/lib/models", () => ({
+    themeModel: themeModelMock,
 }));
 
 mock.module("@/lib/debug", () => ({
