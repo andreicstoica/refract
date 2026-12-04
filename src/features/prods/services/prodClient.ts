@@ -1,4 +1,5 @@
 import { debug } from "@/lib/debug";
+import { BASE_PATH } from "@/lib/basePath";
 import type { ProdRequest, ProdResponse } from "@/types/api";
 
 // Keep aligned with server maxDuration (15s) with a tiny buffer
@@ -44,9 +45,9 @@ export async function generateProd(
 
     try {
         // Add demo mode detection
-        const isDemoMode = typeof window !== 'undefined' && window.location.pathname === '/demo';
+        const isDemoMode = typeof window !== 'undefined' && window.location.pathname === `${BASE_PATH}/demo`;
 
-        response = await fetch("/api/prod", {
+        response = await fetch(`${BASE_PATH}/api/prod`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
